@@ -83,7 +83,6 @@ let
     lazydocker-nvim
     # ^ TUI
     # Useful utilities
-    vim-tmux-navigator
     image-nvim
     # nvim-unception # Prevent nested neovim sessions | nvim-unception
     # ^ Useful utilities
