@@ -32,7 +32,7 @@ vim.api.nvim_create_user_command("MultiplexNavigate", function(opts)
 	local dir = opts.args
 	multiplex_navigate(dir)
 end, {
-	nargs = "1",
+	nargs = 1,
 	complete = function(...) return { "left", "right", "up", "down" } end,
 	desc = "Navigate to next pane in the selected direction",
 })
