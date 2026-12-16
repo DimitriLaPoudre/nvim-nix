@@ -101,6 +101,9 @@ let
     # language servers, etc.
     lua-language-server
     nil
+    # external binaries used by plugins
+    lazygit
+    lazydocker
   ];
 in
 {
