@@ -152,14 +152,11 @@ vim.api.nvim_create_autocmd('LspAttach', {
 		keymap.set('n', 'K', function()
 			vim.lsp.buf.hover({
 				border = "rounded",
-				max_width = 80,
-				max_height = 20,
 			})
 		end, desc('[lsp] hover'))
 		keymap.set('n', '<leader>pd', peek_definition, desc('lsp [p]eek [d]efinition'))
 		keymap.set('n', '<leader>pt', peek_type_definition, desc('lsp [p]eek [t]ype definition'))
 		keymap.set('n', 'gi', vim.lsp.buf.implementation, desc('lsp [g]o to [i]mplementation'))
-		keymap.set('n', '<C-k>', vim.lsp.buf.signature_help, desc('[lsp] signature help'))
 		keymap.set('n', '<leader>rn', vim.lsp.buf.rename, desc('lsp [r]e[n]ame'))
 		keymap.set('n', '<leader>ds', vim.lsp.buf.document_symbol, desc('lsp [d]ocument [s]ymbol'))
 		keymap.set('n', '<M-CR>', vim.lsp.buf.code_action, desc('[lsp] code action'))

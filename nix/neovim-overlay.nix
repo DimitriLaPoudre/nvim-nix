@@ -66,7 +66,6 @@ let
     mini-pairs
     mini-surround
     grug-far-nvim
-    vim-visual-multi
     # ^ navigation/editing enhancement plugins
     # treesitter
     nvim-treesitter.withAllGrammars
@@ -74,7 +73,7 @@ let
     # ^ treesitter
     # QOL
     neo-tree-nvim
-    mini-animate
+    # mini-animate
     mini-sessions
     render-markdown-nvim
     # ^ QOL

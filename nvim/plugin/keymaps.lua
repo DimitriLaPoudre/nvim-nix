@@ -127,15 +127,22 @@ keymap.set('n', '<leader>td', buf_toggle_diagnostics,
 	{ noremap = true, silent = true, desc = 'lsp [t]oggle inlay [h]ints' })
 
 
---- Disabled keymaps [enable at your own risk]
+keymap.set('n', '<leader>cn', '*N1Qn', { silent = true, desc = 'multi-[c]ursor [n]ext word' })
 
--- Automatic management of search highlight
--- XXX: This is not so nice if you use j/k for navigation
--- (you should be using <C-d>/<C-u> and relative line numbers instead ;)
---
+keymap.set('n', '<leader>ca', 'zq*', { silent = true, desc = 'multi-[c]ursor [a]ll word' })
+
+local function clear_multicursor()
+	local ns = vim.api.nvim_create_namespace('nvim.multicursor')
+	vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+	vim.cmd('nohlsearch')
+end
+keymap.set('n', '<leader>cc', clear_multicursor, { silent = true, desc = 'multi-[c]ursor [c]lear' })
+keymap.set('x', '<leader>cc', clear_multicursor, { silent = true, desc = 'multi-[c]ursor [c]lear' })
+
+
 -- local auto_hlsearch_namespace = vim.api.nvim_create_namespace('auto_hlsearch')
 -- vim.on_key(function(char)
---   if vim.fn.mode() == 'n' then
---     vim.opt.hlsearch = vim.tbl_contains({ '<CR>', 'n', 'N', '*', '#', '?', '/' }, vim.fn.keytrans(char))
---   end
+-- 	if vim.fn.mode() == 'n' then
+-- 		vim.opt.hlsearch = vim.tbl_contains({ '<CR>', 'n', 'N', '*', '#', '?', '/' }, vim.fn.keytrans(char))
+-- 	end
 -- end, auto_hlsearch_namespace)
